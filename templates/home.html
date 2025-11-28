@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Home - TODO App{% endblock %}
+
+{% block content %}
+<h2>Task List</h2>
+
+<a href="{% url 'hw_create' %}">➕ Create Task</a>
+
+<ul>
+    {% for hw in hws %}
+        <li style="margin: 10px 0;">
+
+            <!-- Task title -->
+            <strong>
+                {% if hw.is_completed %}
+                    <span style="text-decoration: line-through; color: gray;">
+                        {{ hw.title }}
+                    </span>
+                {% else %}
+                    {{ hw.title }}
+                {% endif %}
+            </strong>
+
+            {% if hw.due_date %}
+                — <em>Due: {{ hw.due_date|date:"d/m/Y H:i" }}</em>
+            {% endif %}
+
+            <br>
+            {{ hw.description }}
+
+            <br>
+
+            <!-- Actions -->
+            <a href="{% url 'hw_toggle' hw.id %}">
+                {% if hw.is_completed %}
+                    Mark as pending
+                {% else %}
+                    Mark as completed
+                {% endif %}
+            </a>
+            |
+            <a href="{% url 'hw_update' hw.id %}">Edit</a>
+            |
+            <a href="{% url 'hw_delete' hw.id %}">Delete</a>
+
+        </li>
+    {% empty %}
+        <p>You don't have any tasks yet.</p>
+    {% endfor %}
+</ul>
+
+{% endblock %}
