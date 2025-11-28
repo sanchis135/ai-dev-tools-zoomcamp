@@ -241,9 +241,3 @@ git push -u origin main
 ```
 Submit the URL to the 01-HW folder, e.g.:
 https://github.com/<your-username>/ai-dev-tools-zoomcamp/tree/main/01-HW
-
-9️⃣ Learning in public
-Cuando lo tengas subido, si quieres, te ayudo a redactar un post de LinkedIn/Twitter adaptado a tu estilo, incluyendo:
-Breve resumen de lo que has aprendido.
-Puntos clave técnicos.
-Enlace al repo.
